@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getTaxonomy, sortPosts, withBase } from '../../lib/site';
+
+const posts = sortPosts(await getCollection('posts', ({ data }) => !data.draft));
+const tags = getTaxonomy(posts, 'tags');
+---
+
+<BaseLayout title="Science topic index" description="Browse every EVIDENCE story by topic, from exoplanets and spectroscopy to climate and neuroscience.">
+  <header class="archive-head shell">
+    <div class="archive-head__top">
+      <div><p class="eyebrow">Topic index</p><h1>Follow an <em>idea.</em></h1></div>
+      <span class="archive-head__count">{String(tags.length).padStart(2, '0')}</span>
+    </div>
+    <p>Tags connect methods and questions across disciplines. Choose one to see its complete collection.</p>
+  </header>
+  <section class="taxonomy-grid shell" aria-label="All tags">
+    {tags.map((tag) => (
+      <a class="taxonomy-card" href={withBase(`/tags/${tag.slug}/`)}>
+        <div><h2>#{tag.name}</h2><p>Explore every story filed under {tag.name.toLowerCase()}.</p></div>
+        <span>{String(tag.count).padStart(2, '0')}</span>
+      </a>
+    ))}
+  </section>
+</BaseLayout>

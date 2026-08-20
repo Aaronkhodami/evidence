@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/site';
+---
+
+<BaseLayout title="Page not found" description="This page could not be found." noindex>
+  <section class="not-found">
+    <div>
+      <strong>404</strong>
+      <h1>This signal went quiet.</h1>
+      <p>The page may have moved, or it may never have existed.</p>
+      <a class="text-link" href={withBase('/')}>Return to the journal →</a>
+    </div>
+  </section>
+</BaseLayout>

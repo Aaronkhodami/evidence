@@ -1,0 +1,9 @@
+{
+  "name": "EVIDENCE — Science in focus",
+  "short_name": "EVIDENCE",
+  "description": "Independent reporting and field notes from the edge of discovery.",
+  "display": "standalone",
+  "background_color": "#f2efe6",
+  "theme_color": "#07110f",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

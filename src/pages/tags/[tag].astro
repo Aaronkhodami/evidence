@@ -1,0 +1,33 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import { slugify, sortPosts, withBase } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  const names = [...new Set(posts.flatMap((post) => post.data.tags))];
+  return names.map((name) => ({
+    params: { tag: slugify(name) },
+    props: { name, posts: posts.filter((post) => post.data.tags.includes(name)) },
+  }));
+}
+
+interface Props { name: string; posts: CollectionEntry<'posts'>[]; }
+const { name, posts: unsortedPosts } = Astro.props;
+const posts = sortPosts(unsortedPosts);
+---
+
+<BaseLayout title={`${name} science stories`} description={`All EVIDENCE reporting tagged ${name}, collected in one place.`}>
+  <header class="archive-head shell">
+    <div class="archive-head__top">
+      <div><p class="eyebrow">Topic collection</p><h1>#<em>{name}</em></h1></div>
+      <span class="archive-head__count">{String(posts.length).padStart(2, '0')}</span>
+    </div>
+    <p>Every story connected to {name.toLowerCase()}, newest first.</p>
+  </header>
+  <div class="filter-bar shell"><a class="filter-chip" href={withBase('/tags/')}>← All topics</a></div>
+  <section class="section-shell shell" aria-label={`${name} stories`}>
+    <div class="stories-grid">{posts.map((post) => <StoryCard post={post} />)}</div>
+  </section>
+</BaseLayout>

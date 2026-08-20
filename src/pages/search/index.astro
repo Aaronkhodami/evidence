@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { basePath, withBase } from '../../lib/site';
+
+const pagefindCss = withBase('/pagefind/pagefind-ui.css');
+const pagefindJs = withBase('/pagefind/pagefind-ui.js');
+---
+
+<BaseLayout title="Search" description="Search every EVIDENCE science story by subject, method, author or phrase.">
+  <link slot="head" rel="stylesheet" href={pagefindCss} />
+  <section class="search-stage">
+    <div class="shell">
+      <header class="search-stage__head">
+        <h1>Search<br /><em>everything.</em></h1>
+        <p>Fast full-text search runs entirely in your browser. Try a method, molecule, world or question.</p>
+      </header>
+      <div class="search-wrap">
+        <p class="search-hint" id="search-status">Building the local search interface…</p>
+        <div id="search" role="search"></div>
+        <noscript><p>Search needs JavaScript enabled. You can still browse the <a href={withBase('/news/')}>complete story archive</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <script is:inline src={pagefindJs}></script>
+  <script is:inline define:vars={{ basePath }}>
+    window.addEventListener('DOMContentLoaded', () => {
+      const status = document.querySelector('#search-status');
+      if (typeof window.PagefindUI !== 'function') {
+        if (status) status.textContent = 'Search is available after a production build. Run npm run build, then npm run preview.';
+        return;
+      }
+      new window.PagefindUI({
+        element: '#search',
+        showSubResults: true,
+        showImages: true,
+        baseUrl: basePath || '/',
+        translations: { placeholder: 'Search the evidence…' }
+      });
+      if (status) status.remove();
+      const query = new URLSearchParams(window.location.search).get('q');
+      if (query) {
+        requestAnimationFrame(() => {
+          const input = document.querySelector('.pagefind-ui__search-input');
+          if (input) {
+            input.value = query;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+        });
+      }
+    });
+  </script>
+</BaseLayout>

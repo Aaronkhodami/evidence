@@ -1,0 +1,54 @@
+---
+import { withBase } from '../lib/site';
+
+const links = [
+  { label: 'Latest', href: '/news/' },
+  { label: 'Space', href: '/categories/space/' },
+  { label: 'Earth', href: '/categories/earth/' },
+  { label: 'Life', href: '/categories/life/' },
+  { label: 'Topics', href: '/tags/' },
+];
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="site-header" data-pagefind-ignore>
+  <div class="edition-bar">
+    <span>Independent science journal</span>
+    <span class="edition-signal"><i></i> New stories weekly</span>
+    <span>{new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())}</span>
+  </div>
+  <div class="masthead shell">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+      <span class="sr-only">Open navigation</span>
+      <span></span><span></span>
+    </button>
+    <a class="wordmark" href={withBase('/')} aria-label="EVIDENCE home">
+      EVIDENCE<span class="wordmark-dot">.</span>
+    </a>
+    <a class="search-link" href={withBase('/search/')} aria-label="Search EVIDENCE">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+      <span>Search</span>
+    </a>
+  </div>
+  <nav id="site-navigation" class="main-nav shell" aria-label="Main navigation">
+    <div class="nav-links">
+      {links.map((link) => (
+        <a href={withBase(link.href)} aria-current={pathname.startsWith(withBase(link.href)) ? 'page' : undefined}>
+          {link.label}
+        </a>
+      ))}
+    </div>
+    <a class="nav-rss" href={withBase('/rss.xml')}>RSS <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.querySelector<HTMLElement>('#site-navigation');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    nav?.classList.toggle('is-open', !open);
+  });
+</script>

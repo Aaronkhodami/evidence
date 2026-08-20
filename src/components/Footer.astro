@@ -1,0 +1,38 @@
+---
+import { SITE, withBase } from '../lib/site';
+---
+
+<footer class="site-footer" data-pagefind-ignore>
+  <div class="footer-lead shell">
+    <p class="eyebrow eyebrow--light">Stay curious</p>
+    <div class="footer-statement">
+      <h2>Follow the evidence.<br /><em>Keep the wonder.</em></h2>
+      <a class="circle-link" href={withBase('/rss.xml')} aria-label="Subscribe with RSS">
+        <span>RSS</span><span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+  <div class="footer-grid shell">
+    <div>
+      <a class="footer-wordmark" href={withBase('/')}>{SITE.name}<span>.</span></a>
+      <p>{SITE.description}</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <a href={withBase('/news/')}>All stories</a>
+      <a href={withBase('/categories/')}>Disciplines</a>
+      <a href={withBase('/tags/')}>Topic index</a>
+      <a href={withBase('/search/')}>Search</a>
+    </div>
+    <div>
+      <h3>Journal</h3>
+      <a href={withBase('/about/')}>About EVIDENCE</a>
+      <a href={withBase('/about/#standards')}>Editorial standards</a>
+      <a href={withBase('/rss.xml')}>RSS feed</a>
+    </div>
+  </div>
+  <div class="footer-base shell">
+    <span>© {new Date().getFullYear()} {SITE.name}</span>
+    <span>Built openly. Published statically.</span>
+  </div>
+</footer>

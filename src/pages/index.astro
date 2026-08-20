@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StoryCard from '../components/StoryCard.astro';
+import { formatDate, getTaxonomy, sortPosts, withBase } from '../lib/site';
+
+const posts = sortPosts(await getCollection('posts', ({ data }) => !data.draft));
+const hero = posts.find((post) => post.data.featured) || posts[0];
+const briefing = posts.filter((post) => post.id !== hero.id).slice(0, 2);
+const topics = getTaxonomy(posts, 'tags').slice(0, 6);
+---
+
+<BaseLayout image={hero.data.image} imageAlt={hero.data.imageAlt}>
+  <section class="home-hero">
+    <div class="home-hero__grid shell">
+      <article class="lead-story">
+        <Image
+          src={hero.data.image}
+          alt={hero.data.imageAlt}
+          widths={[720, 1080, 1600]}
+          sizes="(min-width: 900px) 72vw, 100vw"
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="lead-story__content">
+          <span class="hero-label">Cover story · {hero.data.category}</span>
+          <h1><a href={withBase(`/news/${hero.id}/`)}>{hero.data.title}</a></h1>
+          <div class="lead-story__meta">
+            <time datetime={hero.data.date.toISOString()}>{formatDate(hero.data.date)}</time>
+            <span></span>
+            <b>{hero.data.readingMinutes} min read</b>
+          </div>
+        </div>
+      </article>
+
+      <aside class="briefing" aria-label="The briefing">
+        <div class="briefing__head"><span>The briefing</span><span>{String(briefing.length).padStart(2, '0')} signals</span></div>
+        {briefing.map((post, index) => <StoryCard post={post} variant="compact" number={index + 1} />)}
+      </aside>
+    </div>
+  </section>
+
+  <div class="mission-strip" aria-hidden="true">
+    <div class="mission-track">
+      {[...Array(2)].flatMap(() => ['Observe closely', 'Question clearly', 'Explain honestly', 'Stay curious']).map((item) => <span>{item}</span>)}
+    </div>
+  </div>
+
+  <section class="section-shell shell" aria-labelledby="latest-heading">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Dispatches</p>
+        <h2 id="latest-heading">Latest<br />observations</h2>
+      </div>
+      <p>Stories about the methods, evidence and people changing what we know. <a href={withBase('/news/')}>View the full archive →</a></p>
+    </div>
+    <div class="stories-grid">
+      {posts.map((post) => <StoryCard post={post} />)}
+    </div>
+  </section>
+
+  <section class="topics-panel" aria-labelledby="topics-heading">
+    <div class="topics-inner shell">
+      <div class="topics-intro">
+        <div>
+          <p class="eyebrow eyebrow--light">Find your thread</p>
+          <h2 id="topics-heading">Go deeper.</h2>
+        </div>
+        <p>Trace an idea across disciplines. Every tag opens a complete, automatically updated collection of related reporting.</p>
+      </div>
+      <div class="topic-list">
+        {topics.map((topic, index) => (
+          <a class="topic-row" href={withBase(`/tags/${topic.slug}/`)}>
+            <small>{String(index + 1).padStart(2, '0')}</small>
+            <strong>{topic.name}</strong>
+            <span>{topic.count} {topic.count === 1 ? 'story' : 'stories'} ↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="signal-band shell" aria-labelledby="signal-heading">
+    <div class="signal-art" aria-hidden="true"><span>E.</span></div>
+    <div class="signal-copy">
+      <p class="eyebrow">The signal, not the noise</p>
+      <h2 id="signal-heading">Search the whole field.</h2>
+      <p>Our static, privacy-friendly search scans every headline and article without sending your query to a third party.</p>
+      <a class="text-link" href={withBase('/search/')}>Open search <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</BaseLayout>
