@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
+import signalImage from '../assets/images/vision-neural-signal.png';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StoryCard from '../components/StoryCard.astro';
 import { formatDate, getTaxonomy, sortPosts, withBase } from '../lib/site';
@@ -42,12 +43,6 @@ const topics = getTaxonomy(posts, 'tags').slice(0, 6);
     </div>
   </section>
 
-  <div class="mission-strip" aria-hidden="true">
-    <div class="mission-track">
-      {[...Array(2)].flatMap(() => ['Observe closely', 'Question clearly', 'Explain honestly', 'Stay curious']).map((item) => <span>{item}</span>)}
-    </div>
-  </div>
-
   <section class="section-shell shell" aria-labelledby="latest-heading">
     <div class="section-header">
       <div>
@@ -83,7 +78,16 @@ const topics = getTaxonomy(posts, 'tags').slice(0, 6);
   </section>
 
   <section class="signal-band shell" aria-labelledby="signal-heading">
-    <div class="signal-art" aria-hidden="true"><span>E.</span></div>
+    <div class="signal-art">
+      <Image
+        src={signalImage}
+        alt="A human eye merging with visual-cortex layers and a network of neural signals"
+        widths={[540, 800, 1080]}
+        sizes="(min-width: 900px) 40vw, calc(100vw - 32px)"
+        format="webp"
+        loading="lazy"
+      />
+    </div>
     <div class="signal-copy">
       <p class="eyebrow">The signal, not the noise</p>
       <h2 id="signal-heading">Search the whole field.</h2>
