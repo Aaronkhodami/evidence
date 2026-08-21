@@ -18,7 +18,7 @@ const { name, posts: unsortedPosts } = Astro.props;
 const posts = sortPosts(unsortedPosts);
 ---
 
-<BaseLayout title={`${name} science`} description={`Independent ${name.toLowerCase()} science reporting and visual explainers from EVIDENCE.`} image={posts[0]?.data.image} imageAlt={posts[0]?.data.imageAlt}>
+<BaseLayout title={name} description={`Independent reporting and visual explainers from the EVIDENCE ${name.toLowerCase()} desk.`} image={posts[0]?.data.image} imageAlt={posts[0]?.data.imageAlt}>
   <header class="archive-head shell">
     <div class="archive-head__top">
       <div><p class="eyebrow">Discipline</p><h1>{name}<em>.</em></h1></div>

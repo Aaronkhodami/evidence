@@ -49,7 +49,7 @@ const topics = getTaxonomy(posts, 'tags').slice(0, 6);
         <p class="eyebrow">Dispatches</p>
         <h2 id="latest-heading">Latest<br />observations</h2>
       </div>
-      <p>Stories about the methods, evidence and people changing what we know. <a href={withBase('/news/')}>View the full archive →</a></p>
+      <p>Reporting on mind, brain, behaviour and the models that connect them. <a href={withBase('/news/')}>View the full archive →</a></p>
     </div>
     <div class="stories-grid">
       {posts.map((post) => <StoryCard post={post} />)}
@@ -63,7 +63,7 @@ const topics = getTaxonomy(posts, 'tags').slice(0, 6);
           <p class="eyebrow eyebrow--light">Find your thread</p>
           <h2 id="topics-heading">Go deeper.</h2>
         </div>
-        <p>Trace an idea across disciplines. Every tag opens a complete, automatically updated collection of related reporting.</p>
+        <p>Trace a question from behaviour to circuit, and from experiment to computational model.</p>
       </div>
       <div class="topic-list">
         {topics.map((topic, index) => (
@@ -91,7 +91,7 @@ const topics = getTaxonomy(posts, 'tags').slice(0, 6);
     <div class="signal-copy">
       <p class="eyebrow">The signal, not the noise</p>
       <h2 id="signal-heading">Search the whole field.</h2>
-      <p>Our static, privacy-friendly search scans every headline and article without sending your query to a third party.</p>
+      <p>Search across psychology, cognitive science, neuroscience and vision science without sending your query to a third party.</p>
       <a class="text-link" href={withBase('/search/')}>Open search <span aria-hidden="true">→</span></a>
     </div>
   </section>

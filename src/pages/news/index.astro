@@ -8,7 +8,7 @@ const posts = sortPosts(await getCollection('posts', ({ data }) => !data.draft))
 const categories = getTaxonomy(posts, 'category');
 ---
 
-<BaseLayout title="Latest science stories" description="Browse every EVIDENCE report, field note and visual explainer.">
+<BaseLayout title="Latest mind and brain stories" description="Browse every EVIDENCE report on psychology, cognition, neuroscience and vision.">
   <header class="archive-head shell">
     <div class="archive-head__top">
       <div>
@@ -17,7 +17,7 @@ const categories = getTaxonomy(posts, 'category');
       </div>
       <span class="archive-head__count">{String(posts.length).padStart(2, '0')}</span>
     </div>
-    <p>Independent explanations of how science knows what it knows—sorted newest first, designed to remain useful.</p>
+    <p>Independent explanations of how experiments and models reveal the mind and brain—sorted newest first, designed to remain useful.</p>
   </header>
 
   <div class="filter-bar shell" aria-label="Filter by discipline">

@@ -2,8 +2,8 @@ import type { CollectionEntry } from 'astro:content';
 
 export const SITE = {
   name: 'EVIDENCE',
-  tagline: 'Science in focus',
-  description: 'Independent reporting, visual essays and field notes from the edge of discovery.',
+  tagline: 'Mind, brain and vision',
+  description: 'Independent reporting on psychology, cognitive science, neuroscience, vision and computational models of the mind.',
   author: 'EVIDENCE Editorial Desk',
   locale: 'en_US',
 };

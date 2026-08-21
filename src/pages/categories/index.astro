@@ -6,21 +6,22 @@ import { getTaxonomy, withBase } from '../../lib/site';
 const posts = await getCollection('posts', ({ data }) => !data.draft);
 const categories = getTaxonomy(posts, 'category');
 const descriptions: Record<string, string> = {
-  Space: 'Worlds, matter and the instruments that extend our sight.',
-  Earth: 'A living planet read through ice, air, ocean and rock.',
-  Life: 'Cells, organisms and the difficult machinery of being alive.',
+  Psychology: 'Behaviour, emotion and judgement measured in people and contexts.',
+  'Cognitive Science': 'Memory, attention and representation studied through experiments and models.',
+  Neuroscience: 'Cells, circuits and systems that make perception and action possible.',
+  'Vision Science': 'How eyes and brains turn light into a stable, useful world.',
 };
 ---
 
-<BaseLayout title="Science disciplines" description="Explore EVIDENCE reporting across space, Earth and life science.">
+<BaseLayout title="Mind and brain disciplines" description="Explore EVIDENCE reporting across psychology, cognitive science, neuroscience and vision science.">
   <header class="archive-head shell">
     <div class="archive-head__top">
-      <div><p class="eyebrow">Disciplines</p><h1>One world.<br /><em>Many lenses.</em></h1></div>
+      <div><p class="eyebrow">Disciplines</p><h1>One mind.<br /><em>Many levels.</em></h1></div>
       <span class="archive-head__count">{String(categories.length).padStart(2, '0')}</span>
     </div>
-    <p>Start with a field, then follow the methods and ideas that cross its boundaries.</p>
+    <p>Start with a field, then follow a question across behaviour, computation and neural mechanism.</p>
   </header>
-  <section class="taxonomy-grid shell" aria-label="Science disciplines">
+  <section class="taxonomy-grid shell" aria-label="Mind and brain disciplines">
     {categories.map((category) => (
       <a class="taxonomy-card" href={withBase(`/categories/${category.slug}/`)}>
         <div><h2>{category.name}</h2><p>{descriptions[category.name] || `All reporting in ${category.name}.`}</p></div>

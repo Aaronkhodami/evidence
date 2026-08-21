@@ -1,6 +1,6 @@
 # EVIDENCE
 
-An editorial science publication built with Astro, Markdown and Pagefind. It is fully static and configured to deploy on GitHub Pages.
+An editorial publication about psychology, cognitive science, neuroscience and vision, built with Astro, Markdown and Pagefind. It is fully static and configured to deploy on GitHub Pages.
 
 ## What is included
 
@@ -40,7 +40,7 @@ npm run check
 3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 4. Push a commit or run the **Deploy EVIDENCE to GitHub Pages** workflow manually.
 
-The build calculates the correct base path from `GITHUB_REPOSITORY`, so a repository named `science-journal` is published under `/science-journal/`. A repository named `yourname.github.io` is published at `/`.
+The build calculates the correct base path from `GITHUB_REPOSITORY`, so a repository named `mind-brain-journal` is published under `/mind-brain-journal/`. A repository named `yourname.github.io` is published at `/`.
 
 For a custom domain, set repository variables named `SITE_URL` and `BASE_PATH`, then expose them in the workflow build step, or update the fallback values in `astro.config.mjs`.
 
@@ -55,9 +55,9 @@ description: "A search-friendly summary under 180 characters."
 date: 2026-08-20
 updated: 2026-08-21 # optional
 author: "Your Name"
-authorRole: "Field Correspondent"
-category: "Earth"
-tags: ["Climate", "Fieldwork"]
+authorRole: "Cognitive Science Correspondent"
+category: "Cognitive Science"
+tags: ["Attention", "Working Memory"]
 featured: false
 image: "../../assets/images/your-feature-image.jpg"
 imageAlt: "A useful description of the image"

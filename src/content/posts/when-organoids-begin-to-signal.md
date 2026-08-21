@@ -3,9 +3,9 @@ title: "When a model of the brain begins to signal"
 description: "Neural organoids can organise, connect and fire. What their electrical activity tells us depends on knowing exactly what the model leaves out."
 date: 2026-08-09
 author: "Ishan Rao"
-authorRole: "Life Sciences Writer"
-category: "Life"
-tags: ["Neuroscience", "Organoids", "Methods"]
+authorRole: "Neuroscience Writer"
+category: "Neuroscience"
+tags: ["Neural Development", "Organoids", "Methods"]
 featured: false
 image: "../../assets/images/neural-organoid.png"
 imageAlt: "Fluorescent neural cells branching around a spherical organoid structure"
@@ -38,4 +38,3 @@ The most useful language stays close to the evidence. Cells can be active. Netwo
 ### The takeaway
 
 Neural organoids provide a three-dimensional window into selected developmental processes. Electrical signals show functional connections, while strong conclusions still require molecular evidence, reproducibility and explicit limits.
-

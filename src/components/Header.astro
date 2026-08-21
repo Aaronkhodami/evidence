@@ -3,9 +3,10 @@ import { withBase } from '../lib/site';
 
 const links = [
   { label: 'Latest', href: '/news/' },
-  { label: 'Space', href: '/categories/space/' },
-  { label: 'Earth', href: '/categories/earth/' },
-  { label: 'Life', href: '/categories/life/' },
+  { label: 'Psychology', href: '/categories/psychology/' },
+  { label: 'Cognition', href: '/categories/cognitive-science/' },
+  { label: 'Neuroscience', href: '/categories/neuroscience/' },
+  { label: 'Vision', href: '/categories/vision-science/' },
   { label: 'Topics', href: '/tags/' },
 ];
 
@@ -14,7 +15,7 @@ const pathname = Astro.url.pathname;
 
 <header class="site-header" data-pagefind-ignore>
   <div class="edition-bar">
-    <span>Independent science journal</span>
+    <span>Psychology · brain · vision</span>
     <span class="edition-signal"><i></i> New stories weekly</span>
     <span>{new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())}</span>
   </div>
