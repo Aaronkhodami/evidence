@@ -1,13 +1,15 @@
 ---
-import { withBase } from '../lib/site';
+import { OWNER, getPublishedPosts, getTaxonomy, withBase } from '../lib/site';
+
+// Category links follow whatever you actually write about.
+const posts = await getPublishedPosts();
+const categories = getTaxonomy(posts, 'category').slice(0, 4);
 
 const links = [
-  { label: 'Latest', href: '/news/' },
-  { label: 'Psychology', href: '/categories/psychology/' },
-  { label: 'Cognition', href: '/categories/cognitive-science/' },
-  { label: 'Neuroscience', href: '/categories/neuroscience/' },
-  { label: 'Vision', href: '/categories/vision-science/' },
+  { label: 'Latest', href: '/archive/' },
+  ...categories.map((category) => ({ label: category.name, href: `/categories/${category.slug}/` })),
   { label: 'Topics', href: '/tags/' },
+  { label: 'About', href: '/about/' },
 ];
 
 const pathname = Astro.url.pathname;
@@ -16,8 +18,8 @@ const pathname = Astro.url.pathname;
 <header class="site-header" data-pagefind-ignore>
   <div class="edition-bar">
     <span>Psychology · brain · vision</span>
-    <span class="edition-signal"><i></i> New stories weekly</span>
-    <span>{new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())}</span>
+    <span class="edition-signal"><i></i> The weblog of {OWNER.name}</span>
+    <a href={OWNER.url} rel="home">aaronkhodami.org ↗</a>
   </div>
   <div class="masthead shell">
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">

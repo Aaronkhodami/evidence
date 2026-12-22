@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import type { GetStaticPaths, Page } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Pagination from '../../components/Pagination.astro';
+import { absoluteUrl, formatDate, getCover, getPublishedPosts, getTaxonomy, postUrl, readingMinutes, slugify, withBase, type Post } from '../../lib/site';
+import { breadcrumbSchema, graph } from '../../lib/seo';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getPublishedPosts();
+  return paginate(posts, { pageSize: 8 });
+}) satisfies GetStaticPaths;
+
+interface Props { page: Page<Post>; }
+const { page } = Astro.props;
+const all = await getPublishedPosts();
+const categories = getTaxonomy(all, 'category');
+const hrefFor = (n: number) => withBase(n === 1 ? '/archive/' : `/archive/${n}/`);
+const title = page.currentPage > 1 ? `Archive, page ${page.currentPage}` : 'Archive of all posts';
+const schema = graph(breadcrumbSchema([
+  { name: 'EVIDENCE', url: absoluteUrl('/') },
+  { name: 'Archive', url: absoluteUrl('/archive/') },
+]));
+---
+
+<BaseLayout
+  title={title}
+  description="Every post on EVIDENCE, the weblog of Aaron Khodami, on psychology, cognition, neuroscience and vision, newest first."
+  schema={schema}
+  prevUrl={page.url.prev ? new URL(page.url.prev, Astro.site).href : undefined}
+  nextUrl={page.url.next ? new URL(page.url.next, Astro.site).href : undefined}
+>
+  <header class="archive-head shell">
+    <div class="archive-head__top">
+      <div>
+        <p class="eyebrow">The archive</p>
+        <h1>Every <em>post.</em></h1>
+      </div>
+      <span class="archive-head__count">{String(page.total).padStart(2, '0')}</span>
+    </div>
+    <p>Writing on how experiments and models reveal the mind and brain, newest first.</p>
+  </header>
+
+  <div class="filter-bar shell" aria-label="Filter by discipline">
+    <a class="filter-chip is-active" href={withBase('/archive/')}>All posts</a>
+    {categories.map((category) => <a class="filter-chip" href={withBase(`/categories/${category.slug}/`)}>{category.name} · {category.count}</a>)}
+  </div>
+
+  <section class="archive-list shell" aria-label="All posts">
+    {page.data.map((post, index) => {
+      const cover = getCover(post);
+      return (
+        <article class="archive-item">
+          <span class="archive-item__number">{String(page.start + index + 1).padStart(2, '0')}</span>
+          <div class="story-card">
+            <div class="story-card__body">
+              <div class="story-meta">
+                <a href={withBase(`/categories/${slugify(post.data.category)}/`)}>{post.data.category}</a>
+                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+              </div>
+              <h3><a href={postUrl(post)}>{post.data.title}</a></h3>
+              <p>{post.data.description}</p>
+              <div class="story-card__footer">
+                <span>{readingMinutes(post)} min read</span>
+                <div class="mini-tags">{post.data.tags.slice(0, 2).map((tag) => <a href={withBase(`/tags/${slugify(tag)}/`)}>#{slugify(tag)}</a>)}</div>
+              </div>
+            </div>
+          </div>
+          <a class="story-card__image" href={postUrl(post)} aria-label={`Read ${post.data.title}`}>
+            <Image src={cover.src} alt={cover.alt} widths={[480, 720]} sizes="(min-width: 900px) 34vw, 100vw" format="webp" loading={index === 0 ? 'eager' : 'lazy'} />
+            <span class="image-arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+      );
+    })}
+  </section>
+
+  <Pagination current={page.currentPage} total={page.lastPage} prev={page.url.prev} next={page.url.next} hrefFor={hrefFor} />
+</BaseLayout>

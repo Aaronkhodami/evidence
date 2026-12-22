@@ -1,0 +1,28 @@
+---
+interface Props {
+  current: number;
+  total: number;
+  prev?: string;
+  next?: string;
+  /** Builds the URL of an arbitrary page number. */
+  hrefFor: (page: number) => string;
+}
+const { current, total, prev, next, hrefFor } = Astro.props;
+const pages = Array.from({ length: total }, (_, i) => i + 1);
+---
+
+{total > 1 && (
+  <nav class="pagination shell" aria-label="Pagination">
+    {prev ? <a class="pagination__step" href={prev} rel="prev">← Newer</a> : <span class="pagination__step is-disabled">← Newer</span>}
+    <ol>
+      {pages.map((page) => (
+        <li>
+          {page === current
+            ? <span aria-current="page">{page}</span>
+            : <a href={hrefFor(page)} aria-label={`Page ${page}`}>{page}</a>}
+        </li>
+      ))}
+    </ol>
+    {next ? <a class="pagination__step" href={next} rel="next">Older →</a> : <span class="pagination__step is-disabled">Older →</span>}
+  </nav>
+)}

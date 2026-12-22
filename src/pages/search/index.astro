@@ -6,7 +6,7 @@ const pagefindCss = withBase('/pagefind/pagefind-ui.css');
 const pagefindJs = withBase('/pagefind/pagefind-ui.js');
 ---
 
-<BaseLayout title="Search" description="Search every EVIDENCE psychology, cognitive science, neuroscience and vision story.">
+<BaseLayout title="Search" description="Search every EVIDENCE post on psychology, cognitive science, neuroscience and vision." noindex>
   <link slot="head" rel="stylesheet" href={pagefindCss} />
   <section class="search-stage">
     <div class="shell">
@@ -17,7 +17,7 @@ const pagefindJs = withBase('/pagefind/pagefind-ui.js');
       <div class="search-wrap">
         <p class="search-hint" id="search-status">Building the local search interface…</p>
         <div id="search" role="search"></div>
-        <noscript><p>Search needs JavaScript enabled. You can still browse the <a href={withBase('/news/')}>complete story archive</a>.</p></noscript>
+        <noscript><p>Search needs JavaScript enabled. You can still browse the <a href={withBase('/archive/')}>complete archive</a>.</p></noscript>
       </div>
     </div>
   </section>

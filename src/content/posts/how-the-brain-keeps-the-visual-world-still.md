@@ -10,6 +10,7 @@ featured: true
 image: "../../assets/images/saccadic-vision.png"
 imageAlt: "A close human eye connected to sequential retinal views and a stable arrangement of shapes"
 imageCaption: "Editorial visualization of retinal change and perceptual stability across eye movements."
+imageCredit: "EVIDENCE / generated editorial artwork"
 readingMinutes: 7
 ---
 

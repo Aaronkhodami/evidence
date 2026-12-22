@@ -1,22 +1,22 @@
 ---
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
-import { formatDate, slugify, withBase } from '../lib/site';
+import { formatDate, getCover, postUrl, readingMinutes, slugify, withBase, type Post } from '../lib/site';
 
 interface Props {
-  post: CollectionEntry<'posts'>;
+  post: Post;
   variant?: 'standard' | 'wide' | 'compact' | 'numbered';
   number?: number;
 }
 
 const { post, variant = 'standard', number } = Astro.props;
+const cover = getCover(post);
 ---
 
 <article class:list={['story-card', `story-card--${variant}`]}>
   {variant !== 'compact' && (
-    <a class="story-card__image" href={withBase(`/news/${post.id}/`)} aria-hidden="true" tabindex="-1">
+    <a class="story-card__image" href={postUrl(post)} aria-hidden="true" tabindex="-1">
       <Image
-        src={post.data.image}
+        src={cover.src}
         alt=""
         widths={[420, 720, 960]}
         sizes={variant === 'wide' ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 33vw, 100vw'}
@@ -32,10 +32,10 @@ const { post, variant = 'standard', number } = Astro.props;
       <a href={withBase(`/categories/${slugify(post.data.category)}/`)}>{post.data.category}</a>
       <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
     </div>
-    <h3><a href={withBase(`/news/${post.id}/`)}>{post.data.title}</a></h3>
+    <h3><a href={postUrl(post)}>{post.data.title}</a></h3>
     {variant !== 'compact' && <p>{post.data.description}</p>}
     <div class="story-card__footer">
-      <span>{post.data.readingMinutes} min read</span>
+      <span>{readingMinutes(post)} min read</span>
       <div class="mini-tags">
         {post.data.tags.slice(0, 2).map((tag) => <a href={withBase(`/tags/${slugify(tag)}/`)}>#{slugify(tag)}</a>)}
       </div>

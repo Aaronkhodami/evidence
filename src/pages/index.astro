@@ -1,24 +1,28 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import signalImage from '../assets/images/vision-neural-signal.png';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StoryCard from '../components/StoryCard.astro';
-import { formatDate, getTaxonomy, sortPosts, withBase } from '../lib/site';
+import { blogSchema, graph, personSchema, websiteSchema } from '../lib/seo';
+import { OWNER, SITE, formatDate, getCover, getPublishedPosts, getTaxonomy, postUrl, readingMinutes, withBase } from '../lib/site';
 
-const posts = sortPosts(await getCollection('posts', ({ data }) => !data.draft));
+const posts = await getPublishedPosts();
 const hero = posts.find((post) => post.data.featured) || posts[0];
+const heroCover = getCover(hero);
 const briefing = posts.filter((post) => post.id !== hero.id).slice(0, 2);
+const latest = posts.slice(0, 9);
 const topics = getTaxonomy(posts, 'tags').slice(0, 6);
+const schema = graph(websiteSchema(), blogSchema(), personSchema());
 ---
 
-<BaseLayout image={hero.data.image} imageAlt={hero.data.imageAlt}>
+<BaseLayout image={heroCover.isDefault ? undefined : heroCover.src} imageAlt={heroCover.alt} schema={schema}>
   <section class="home-hero">
+    <h1 class="sr-only">{SITE.name}: {SITE.tagline}. The weblog of {OWNER.name}.</h1>
     <div class="home-hero__grid shell">
       <article class="lead-story">
         <Image
-          src={hero.data.image}
-          alt={hero.data.imageAlt}
+          src={heroCover.src}
+          alt={heroCover.alt}
           widths={[720, 1080, 1600]}
           sizes="(min-width: 900px) 72vw, 100vw"
           format="webp"
@@ -26,18 +30,18 @@ const topics = getTaxonomy(posts, 'tags').slice(0, 6);
           fetchpriority="high"
         />
         <div class="lead-story__content">
-          <span class="hero-label">Cover story · {hero.data.category}</span>
-          <h1><a href={withBase(`/news/${hero.id}/`)}>{hero.data.title}</a></h1>
+          <span class="hero-label">Featured · {hero.data.category}</span>
+          <h2><a href={postUrl(hero)}>{hero.data.title}</a></h2>
           <div class="lead-story__meta">
             <time datetime={hero.data.date.toISOString()}>{formatDate(hero.data.date)}</time>
             <span></span>
-            <b>{hero.data.readingMinutes} min read</b>
+            <b>{readingMinutes(hero)} min read</b>
           </div>
         </div>
       </article>
 
-      <aside class="briefing" aria-label="The briefing">
-        <div class="briefing__head"><span>The briefing</span><span>{String(briefing.length).padStart(2, '0')} signals</span></div>
+      <aside class="briefing" aria-label="Recent posts">
+        <div class="briefing__head"><span>Also new</span><span>{String(briefing.length).padStart(2, '0')} posts</span></div>
         {briefing.map((post, index) => <StoryCard post={post} variant="compact" number={index + 1} />)}
       </aside>
     </div>
@@ -46,13 +50,13 @@ const topics = getTaxonomy(posts, 'tags').slice(0, 6);
   <section class="section-shell shell" aria-labelledby="latest-heading">
     <div class="section-header">
       <div>
-        <p class="eyebrow">Dispatches</p>
-        <h2 id="latest-heading">Latest<br />observations</h2>
+        <p class="eyebrow">Writing</p>
+        <h2 id="latest-heading">Latest<br />posts</h2>
       </div>
-      <p>Reporting on mind, brain, behaviour and the models that connect them. <a href={withBase('/news/')}>View the full archive →</a></p>
+      <p>Notes on mind, brain, behaviour and the models that connect them. <a href={withBase('/archive/')}>View the full archive →</a></p>
     </div>
     <div class="stories-grid">
-      {posts.map((post) => <StoryCard post={post} />)}
+      {latest.map((post) => <StoryCard post={post} />)}
     </div>
   </section>
 
@@ -70,7 +74,7 @@ const topics = getTaxonomy(posts, 'tags').slice(0, 6);
           <a class="topic-row" href={withBase(`/tags/${topic.slug}/`)}>
             <small>{String(index + 1).padStart(2, '0')}</small>
             <strong>{topic.name}</strong>
-            <span>{topic.count} {topic.count === 1 ? 'story' : 'stories'} ↗</span>
+            <span>{topic.count} {topic.count === 1 ? 'post' : 'posts'} ↗</span>
           </a>
         ))}
       </div>
@@ -90,8 +94,8 @@ const topics = getTaxonomy(posts, 'tags').slice(0, 6);
     </div>
     <div class="signal-copy">
       <p class="eyebrow">The signal, not the noise</p>
-      <h2 id="signal-heading">Search the whole field.</h2>
-      <p>Search across psychology, cognitive science, neuroscience and vision science without sending your query to a third party.</p>
+      <h2 id="signal-heading">Search the whole weblog.</h2>
+      <p>Full-text search runs in your browser, so your query never goes to a third party.</p>
       <a class="text-link" href={withBase('/search/')}>Open search <span aria-hidden="true">→</span></a>
     </div>
   </section>

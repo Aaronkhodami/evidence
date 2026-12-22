@@ -10,6 +10,7 @@ featured: false
 image: "../../assets/images/working-memory.png"
 imageAlt: "A human profile surrounded by repeating shapes linked through a changing neural network"
 imageCaption: "Working memory prioritizes and reconstructs selected information as goals change."
+imageCredit: "EVIDENCE / generated editorial artwork"
 readingMinutes: 6
 ---
 

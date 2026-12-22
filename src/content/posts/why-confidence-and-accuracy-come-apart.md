@@ -10,6 +10,7 @@ featured: false
 image: "../../assets/images/confidence-accuracy.png"
 imageAlt: "A participant considers an ambiguous dot display during a psychology experiment"
 imageCaption: "Perceptual decisions allow researchers to compare objective accuracy with reported confidence."
+imageCredit: "EVIDENCE / generated editorial artwork"
 readingMinutes: 6
 ---
 

@@ -1,21 +1,22 @@
 import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
-import { SITE, sortPosts, withBase } from '../lib/site';
+import type { APIContext } from 'astro';
+import { SITE, absoluteUrl, getPublishedPosts, postPath } from '../lib/site';
 
-export async function GET(context: { site?: URL }) {
-  const posts = sortPosts(await getCollection('posts', ({ data }) => !data.draft));
+export async function GET(context: APIContext) {
+  const posts = await getPublishedPosts();
   return rss({
-    title: `${SITE.name} — ${SITE.tagline}`,
+    title: `${SITE.name}: ${SITE.tagline}`,
     description: SITE.description,
-    site: context.site || 'https://evidence.example.com',
+    site: absoluteUrl('/'),
+    xmlns: { atom: 'http://www.w3.org/2005/Atom' },
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.date,
-      link: withBase(`/news/${post.id}/`),
+      link: absoluteUrl(postPath(post)),
       categories: [post.data.category, ...post.data.tags],
       author: post.data.author,
     })),
-    customData: '<language>en-us</language>',
+    customData: `<language>en-us</language><atom:link href="${absoluteUrl('/rss.xml')}" rel="self" type="application/rss+xml" />`,
   });
 }

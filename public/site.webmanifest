@@ -1,7 +1,9 @@
 {
-  "name": "EVIDENCE — Mind, brain and vision",
+  "name": "EVIDENCE — the weblog of Aaron Khodami",
   "short_name": "EVIDENCE",
-  "description": "Independent reporting on psychology, cognitive science, neuroscience and vision.",
+  "description": "Writing on psychology, cognitive science, neuroscience and vision.",
+  "start_url": "/evidence/",
+  "scope": "/evidence/",
   "display": "standalone",
   "background_color": "#f2efe6",
   "theme_color": "#07110f",

@@ -13,7 +13,7 @@ const descriptions: Record<string, string> = {
 };
 ---
 
-<BaseLayout title="Mind and brain disciplines" description="Explore EVIDENCE reporting across psychology, cognitive science, neuroscience and vision science.">
+<BaseLayout title="Mind and brain disciplines" description="Explore EVIDENCE posts across psychology, cognitive science, neuroscience and vision science.">
   <header class="archive-head shell">
     <div class="archive-head__top">
       <div><p class="eyebrow">Disciplines</p><h1>One mind.<br /><em>Many levels.</em></h1></div>
@@ -24,7 +24,7 @@ const descriptions: Record<string, string> = {
   <section class="taxonomy-grid shell" aria-label="Mind and brain disciplines">
     {categories.map((category) => (
       <a class="taxonomy-card" href={withBase(`/categories/${category.slug}/`)}>
-        <div><h2>{category.name}</h2><p>{descriptions[category.name] || `All reporting in ${category.name}.`}</p></div>
+        <div><h2>{category.name}</h2><p>{descriptions[category.name] || `Every post filed under ${category.name}.`}</p></div>
         <span>{String(category.count).padStart(2, '0')}</span>
       </a>
     ))}

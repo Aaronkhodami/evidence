@@ -10,6 +10,7 @@ featured: false
 image: "../../assets/images/neural-organoid.png"
 imageAlt: "Fluorescent neural cells branching around a spherical organoid structure"
 imageCaption: "Editorial microscopy-inspired view of neural cells forming a connected network."
+imageCredit: "EVIDENCE / generated editorial artwork"
 readingMinutes: 5
 ---
 

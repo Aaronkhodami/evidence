@@ -1,5 +1,5 @@
 ---
-import { SITE, withBase } from '../lib/site';
+import { OWNER, SITE, withBase } from '../lib/site';
 ---
 
 <footer class="site-footer" data-pagefind-ignore>
@@ -19,20 +19,21 @@ import { SITE, withBase } from '../lib/site';
     </div>
     <div>
       <h3>Explore</h3>
-      <a href={withBase('/news/')}>All stories</a>
+      <a href={withBase('/archive/')}>All posts</a>
       <a href={withBase('/categories/')}>Disciplines</a>
       <a href={withBase('/tags/')}>Topic index</a>
       <a href={withBase('/search/')}>Search</a>
     </div>
     <div>
-      <h3>Journal</h3>
-      <a href={withBase('/about/')}>About EVIDENCE</a>
-      <a href={withBase('/about/#standards')}>Editorial standards</a>
+      <h3>Elsewhere</h3>
+      <a href={withBase('/about/')}>About this weblog</a>
+      <a href={OWNER.url} rel="author">{OWNER.name} ↗</a>
+      <a href={`${OWNER.url}/publications/`}>Publications ↗</a>
       <a href={withBase('/rss.xml')}>RSS feed</a>
     </div>
   </div>
   <div class="footer-base shell">
-    <span>© {new Date().getFullYear()} {SITE.name}</span>
-    <span>Built openly. Published statically.</span>
+    <span>© {new Date().getFullYear()} {OWNER.name}</span>
+    <span>aaronkhodami.org/evidence</span>
   </div>
 </footer>

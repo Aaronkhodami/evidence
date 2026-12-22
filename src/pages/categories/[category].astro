@@ -1,11 +1,11 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
 import StoryCard from '../../components/StoryCard.astro';
-import { slugify, sortPosts, withBase } from '../../lib/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { breadcrumbSchema, graph } from '../../lib/seo';
+import { absoluteUrl, getCover, getPublishedPosts, slugify, withBase, type Post } from '../../lib/site';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  const posts = await getPublishedPosts();
   const names = [...new Set(posts.map((post) => post.data.category))];
   return names.map((name) => ({
     params: { category: slugify(name) },
@@ -13,21 +13,32 @@ export async function getStaticPaths() {
   }));
 }
 
-interface Props { name: string; posts: CollectionEntry<'posts'>[]; }
-const { name, posts: unsortedPosts } = Astro.props;
-const posts = sortPosts(unsortedPosts);
+interface Props { name: string; posts: Post[]; }
+const { name, posts } = Astro.props;
+const cover = getCover(posts[0]);
+const schema = graph(breadcrumbSchema([
+  { name: 'EVIDENCE', url: absoluteUrl('/') },
+  { name: 'Disciplines', url: absoluteUrl('/categories/') },
+  { name, url: absoluteUrl(`/categories/${slugify(name)}/`) },
+]));
 ---
 
-<BaseLayout title={name} description={`Independent reporting and visual explainers from the EVIDENCE ${name.toLowerCase()} desk.`} image={posts[0]?.data.image} imageAlt={posts[0]?.data.imageAlt}>
+<BaseLayout
+  title={name}
+  description={`Posts about ${name.toLowerCase()} on EVIDENCE, the weblog of Aaron Khodami.`}
+  image={cover.isDefault ? undefined : cover.src}
+  imageAlt={cover.alt}
+  schema={schema}
+>
   <header class="archive-head shell">
     <div class="archive-head__top">
       <div><p class="eyebrow">Discipline</p><h1>{name}<em>.</em></h1></div>
       <span class="archive-head__count">{String(posts.length).padStart(2, '0')}</span>
     </div>
-    <p>Reporting from the {name.toLowerCase()} desk, collected and sorted newest first.</p>
+    <p>Everything filed under {name.toLowerCase()}, newest first.</p>
   </header>
   <div class="filter-bar shell"><a class="filter-chip" href={withBase('/categories/')}>← All disciplines</a></div>
-  <section class="section-shell shell" aria-label={`${name} stories`}>
+  <section class="section-shell shell" aria-label={`${name} posts`}>
     <div class="stories-grid">{posts.map((post) => <StoryCard post={post} />)}</div>
   </section>
 </BaseLayout>

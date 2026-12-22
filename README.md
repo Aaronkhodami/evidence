@@ -1,94 +1,97 @@
 # EVIDENCE
 
-An editorial publication about psychology, cognitive science, neuroscience and vision, built with Astro, Markdown and Pagefind. It is fully static and configured to deploy on GitHub Pages.
+The weblog of Aaron Khodami, published at **https://aaronkhodami.org/evidence/**.
 
-## What is included
+Built with [Astro](https://astro.build), Markdown and [Pagefind](https://pagefind.app). It is fully static and is built and deployed by GitHub Actions to GitHub Pages. Posts live at `aaronkhodami.org/evidence/<post-title>/`.
 
-- Markdown stories with validated title, description, author, dates, category, tags, images and draft status
-- High-impact responsive homepage, story archive, article layout, search and editorial information pages
-- Automatically generated routes for every category and tag
-- Browser-side full-text search with no hosted search service
-- Responsive WebP/AVIF-ready image processing, featured art and Markdown body images
-- Canonical URLs, Open Graph/Twitter cards, JSON-LD Article data, sitemap, RSS and robots.txt
-- Accessible navigation, semantic HTML, reduced-motion support and a custom 404 page
-- GitHub Actions deployment with automatic support for both project Pages and `username.github.io` repositories
+## How it fits with aaronkhodami.org
 
-## Run locally
+- `aaronkhodami.github.io` is the main Jekyll site and owns the `aaronkhodami.org` domain.
+- This repository (`evidence`) is a GitHub Pages *project* site. Because the main site has a custom domain, GitHub serves this one under `/evidence/` automatically.
+- No `CNAME` file belongs in this repository.
+- One-time setting: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+## Write a post
 
 ```bash
-npm install
-npm run dev
+npm install          # first time only
+npm run new -- "Your post title"
+npm run dev          # preview at http://localhost:4321/evidence/
 ```
 
-The development server does not contain a Pagefind index yet. To test search exactly as it will work in production:
+`npm run new` creates `src/content/posts/your-post-title.md` as a draft. **The file name is the URL.** Drafts (`draft: true`) are visible in `npm run dev` only; they never appear in the published site, sitemap, RSS feed or search.
 
-```bash
-npm run build
-npm run preview
-```
+To publish: set `draft: false` (or delete the line), then commit and push to `main`. GitHub Actions builds and deploys in about a minute.
 
-Run the type/content checks with:
-
-```bash
-npm run check
-```
-
-## Publish on GitHub Pages
-
-1. Create a GitHub repository and push this project to its `main` branch.
-2. In the repository, open **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-4. Push a commit or run the **Deploy EVIDENCE to GitHub Pages** workflow manually.
-
-The build calculates the correct base path from `GITHUB_REPOSITORY`, so a repository named `mind-brain-journal` is published under `/mind-brain-journal/`. A repository named `yourname.github.io` is published at `/`.
-
-For a custom domain, set repository variables named `SITE_URL` and `BASE_PATH`, then expose them in the workflow build step, or update the fallback values in `astro.config.mjs`.
-
-## Write a story
-
-Create a new `.md` file in `src/content/posts/`. The filename becomes the URL slug.
+### Front matter
 
 ```md
 ---
 title: "A precise, inviting headline"
-description: "A search-friendly summary under 180 characters."
-date: 2026-08-20
-updated: 2026-08-21 # optional
-author: "Your Name"
-authorRole: "Cognitive Science Correspondent"
+description: "110-160 characters. This is the snippet Google shows."
+date: 2026-12-22
+updated: 2027-01-05          # optional, shown on the post and sent to Google
 category: "Cognitive Science"
-tags: ["Attention", "Working Memory"]
-featured: false
-image: "../../assets/images/your-feature-image.jpg"
-imageAlt: "A useful description of the image"
-imageCaption: "Credit or context for the featured image."
-readingMinutes: 6
-draft: false
+tags: ["Eye Tracking", "Attention"]
+featured: false              # true = cover story on the home page
+image: "../../assets/images/my-cover.jpg"   # optional cover image
+imageAlt: "What the image shows"            # required when image is set
+imageCaption: "Optional caption"
+imageCredit: "Optional credit"
+canonical: "https://..."     # only if first published elsewhere
+draft: true
 ---
-
-Your article starts here.
-
-## A section heading
-
-Markdown images are processed responsively when their path is relative:
-
-![Descriptive alternative text](../../assets/images/an-in-article-image.jpg)
 ```
 
-New category and tag pages are created automatically during the next build. Set `draft: true` to keep an unfinished post out of all public routes, feeds and indexes.
+Author defaults to Aaron Khodami. Reading time is calculated automatically.
 
-## Main project locations
+### Images
+
+Put images in `src/assets/images/` and reference them with a relative path. They are resized, converted to WebP and lazy-loaded automatically. The text in brackets is the alt text; the optional quoted text becomes a visible caption:
+
+```md
+![A heat map of fixations across a driving scene](../../assets/images/fixation-map.png "Figure 1. Fixation density across 20 drivers.")
+```
+
+A full reference of everything a post can contain (tables, code, footnotes, quotes) is in `src/content/posts/markdown-style-guide.md`. It is a draft, so it is only visible in `npm run dev`. Delete it when you no longer need it.
+
+## SEO that is built in
+
+- Canonical URLs on `aaronkhodami.org/evidence/...`, Open Graph and Twitter cards with a 1200x630 image
+- JSON-LD structured data: `BlogPosting`, `BreadcrumbList`, `Blog`, `WebSite` and `Person` (linked to aaronkhodami.org)
+- `sitemap-index.xml` with accurate `lastmod` dates, and an RSS feed at `/evidence/rss.xml`
+- Semantic HTML, one `h1` per page, descriptive alt text enforced for cover images, responsive images with width/height to avoid layout shift
+- Redirects from the old `/news/<slug>/` addresses to `/<slug>/`
+
+### Search Console (do once)
+
+`robots.txt` is only read from the domain root, which belongs to the main site. In Google Search Console, open the `aaronkhodami.org` property → **Sitemaps** → submit `https://aaronkhodami.org/evidence/sitemap-index.xml`.
+
+## Project layout
 
 ```text
-src/content/posts/       Markdown stories
-src/assets/images/       Featured and in-article source images
-src/pages/               Routes, RSS and robots.txt
-src/components/          Reusable publication components
+src/content/posts/       Markdown posts (one file = one post)
+src/assets/images/       Cover and in-post images
+src/pages/               Routes: home, [slug] posts, archive, tags, categories, search, about, RSS
+src/components/          Header, footer, cards, breadcrumbs, pagination
+src/lib/config.ts        Site name, description, author details
+src/lib/site.ts          URL, date and image helpers
+src/lib/seo.ts           Structured data
 src/styles/global.css    Entire visual system
-src/lib/site.ts          Name, description and URL helpers
+scripts/new-post.mjs     `npm run new`
 .github/workflows/       GitHub Pages deployment
 ```
 
-## Customize the identity
+## Commands
 
-Change the publication name, tagline and description in `src/lib/site.ts`. The palette and type system live at the top of `src/styles/global.css`. The `public/favicon.svg` mark and footer/header wordmarks are intentionally simple to replace.
+| Command | Does |
+| --- | --- |
+| `npm run dev` | Local preview with drafts, hot reload |
+| `npm run new -- "Title"` | Create a draft post |
+| `npm run build` | Production build plus search index into `dist/` |
+| `npm run preview` | Serve the production build (search works here) |
+| `npm run check` | Type and content validation |
+
+## Changing the identity
+
+Name, description and author details: `src/lib/config.ts`. Colours and type: the top of `src/styles/global.css`.

@@ -1,11 +1,11 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
 import StoryCard from '../../components/StoryCard.astro';
-import { slugify, sortPosts, withBase } from '../../lib/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { breadcrumbSchema, graph } from '../../lib/seo';
+import { absoluteUrl, getPublishedPosts, slugify, withBase, type Post } from '../../lib/site';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  const posts = await getPublishedPosts();
   const names = [...new Set(posts.flatMap((post) => post.data.tags))];
   return names.map((name) => ({
     params: { tag: slugify(name) },
@@ -13,21 +13,25 @@ export async function getStaticPaths() {
   }));
 }
 
-interface Props { name: string; posts: CollectionEntry<'posts'>[]; }
-const { name, posts: unsortedPosts } = Astro.props;
-const posts = sortPosts(unsortedPosts);
+interface Props { name: string; posts: Post[]; }
+const { name, posts } = Astro.props;
+const schema = graph(breadcrumbSchema([
+  { name: 'EVIDENCE', url: absoluteUrl('/') },
+  { name: 'Topics', url: absoluteUrl('/tags/') },
+  { name, url: absoluteUrl(`/tags/${slugify(name)}/`) },
+]));
 ---
 
-<BaseLayout title={`${name} science stories`} description={`All EVIDENCE reporting tagged ${name}, collected in one place.`}>
+<BaseLayout title={`Posts tagged ${name}`} description={`Every EVIDENCE post tagged ${name}, collected in one place.`} schema={schema}>
   <header class="archive-head shell">
     <div class="archive-head__top">
       <div><p class="eyebrow">Topic collection</p><h1>#<em>{name}</em></h1></div>
       <span class="archive-head__count">{String(posts.length).padStart(2, '0')}</span>
     </div>
-    <p>Every story connected to {name.toLowerCase()}, newest first.</p>
+    <p>Every post connected to {name.toLowerCase()}, newest first.</p>
   </header>
   <div class="filter-bar shell"><a class="filter-chip" href={withBase('/tags/')}>← All topics</a></div>
-  <section class="section-shell shell" aria-label={`${name} stories`}>
+  <section class="section-shell shell" aria-label={`${name} posts`}>
     <div class="stories-grid">{posts.map((post) => <StoryCard post={post} />)}</div>
   </section>
 </BaseLayout>
